@@ -1,0 +1,64 @@
+.app {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.app::before,
+.app::after {
+    content: '';
+    position: fixed;
+    inset: auto;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 999px;
+    filter: blur(10px);
+    opacity: 0.85;
+    animation: float 16s ease-in-out infinite;
+}
+
+.app::before {
+    top: -6rem;
+    left: -4rem;
+    width: 16rem;
+    height: 16rem;
+    background: radial-gradient(circle, rgba(109, 40, 217, 0.22), transparent 70%);
+}
+
+.app::after {
+    right: -5rem;
+    bottom: -7rem;
+    width: 20rem;
+    height: 20rem;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.2), transparent 70%);
+    animation-delay: -6s;
+}
+
+:global(*) {
+    box-sizing: border-box;
+}
+
+:global(body) {
+    margin: 0;
+    min-height: 100vh;
+    color: #1f2937;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 35%),
+        linear-gradient(180deg, #f7f8fc 0%, #edf1f8 100%);
+}
+
+:global(#root) {
+    min-height: 100vh;
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, 18px, 0) scale(1.05);
+    }
+}
